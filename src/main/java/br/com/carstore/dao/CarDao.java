@@ -23,6 +23,10 @@ public class CarDao {
         @Override
         public CarDTO mapRow(ResultSet rs, int rowNum) throws SQLException {
             CarDTO dto = new CarDTO();
+<<<<<<< HEAD
+=======
+            dto.setId(rs.getLong("id"));
+>>>>>>> 67c5fbc (feat: adiciona Bootstrap para estilo e corrige bug no fluxo de edição)
             dto.setName(rs.getString("name"));
             dto.setColor(rs.getString("color"));
             return dto;
@@ -33,7 +37,11 @@ public class CarDao {
     // SELECT * FROM car -> List<CarDTO>
     public List<CarDTO> findAll() {
 
+<<<<<<< HEAD
         String sql = "SELECT name, color FROM car";
+=======
+        String sql = "SELECT id, name, color FROM car";
+>>>>>>> 67c5fbc (feat: adiciona Bootstrap para estilo e corrige bug no fluxo de edição)
 
         return jdbc.query(sql, rowMapper);
 
