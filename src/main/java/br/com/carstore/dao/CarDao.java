@@ -23,12 +23,16 @@ public class CarDao {
         @Override
         public CarDTO mapRow(ResultSet rs, int rowNum) throws SQLException {
             CarDTO dto = new CarDTO();
-<<<<<<< HEAD
-=======
             dto.setId(rs.getLong("id"));
->>>>>>> 67c5fbc (feat: adiciona Bootstrap para estilo e corrige bug no fluxo de edição)
             dto.setName(rs.getString("name"));
             dto.setColor(rs.getString("color"));
+            try {
+                dto.setImage(rs.getString("image"));
+                dto.setPrice(rs.getBigDecimal("price"));
+                dto.setDescription(rs.getString("description"));
+            } catch (SQLException e) {
+                // Campos podem não existir ainda
+            }
             return dto;
         }
 
@@ -37,22 +41,18 @@ public class CarDao {
     // SELECT * FROM car -> List<CarDTO>
     public List<CarDTO> findAll() {
 
-<<<<<<< HEAD
-        String sql = "SELECT name, color FROM car";
-=======
-        String sql = "SELECT id, name, color FROM car";
->>>>>>> 67c5fbc (feat: adiciona Bootstrap para estilo e corrige bug no fluxo de edição)
+        String sql = "SELECT id, name, color, image, price, description FROM car";
 
         return jdbc.query(sql, rowMapper);
 
     }
 
-    // INSERT INTO car (name, color)
+    // INSERT INTO car (name, color, image, price, description)
     public void save(CarDTO carDTO) {
 
-        String sql = "INSERT INTO car (name, color) VALUES (?, ?)";
+        String sql = "INSERT INTO car (name, color, image, price, description) VALUES (?, ?, ?, ?, ?)";
 
-        jdbc.update(sql, carDTO.getName(), carDTO.getColor());
+        jdbc.update(sql, carDTO.getName(), carDTO.getColor(), carDTO.getImage(), carDTO.getPrice(), carDTO.getDescription());
 
     }
 
@@ -65,12 +65,12 @@ public class CarDao {
 
     }
 
-    // UPDATE car SET name = ?, color = ? WHERE id = ?
+    // UPDATE car SET name = ?, color = ?, image = ?, price = ?, description = ? WHERE id = ?
     public void update(String id, CarDTO carDTO) {
 
-        String sql = "UPDATE car SET name = ?, color = ? WHERE id = ?";
+        String sql = "UPDATE car SET name = ?, color = ?, image = ?, price = ?, description = ? WHERE id = ?";
 
-        jdbc.update(sql, carDTO.getName(), carDTO.getColor(), Long.valueOf(id));
+        jdbc.update(sql, carDTO.getName(), carDTO.getColor(), carDTO.getImage(), carDTO.getPrice(), carDTO.getDescription(), Long.valueOf(id));
 
     }
 

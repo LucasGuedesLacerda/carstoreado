@@ -6,6 +6,7 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import java.math.BigDecimal;
 
     @Entity
     @Table(name = "car")
@@ -16,14 +17,19 @@ import jakarta.persistence.Table;
         private Long id;
 
         private String name;
-
         private String color;
+        private String image;
+        private BigDecimal price;
+        private String description;
 
         public CarEntity() {}
 
-        public CarEntity(String name, String color) {
+        public CarEntity(String name, String color, String image, BigDecimal price, String description) {
             this.name = name;
             this.color = color;
+            this.image = image;
+            this.price = price;
+            this.description = description;
         }
 
         public Long getId() {
@@ -49,7 +55,30 @@ import jakarta.persistence.Table;
         public void setColor(String color) {
             this.color = color;
         }
+        
+        public String getImage() {
+            return image;
+        }
 
+        public void setImage(String image) {
+            this.image = image;
+        }
+
+        public BigDecimal getPrice() {
+            return price;
+        }
+
+        public void setPrice(BigDecimal price) {
+            this.price = price;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        public void setDescription(String description) {
+            this.description = description;
+        }
     }
 
 

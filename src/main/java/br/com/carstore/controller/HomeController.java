@@ -70,6 +70,12 @@ public class HomeController {
         return "dashboard";
     }
 
+    @GetMapping("/user/cars")
+    public String viewUserCars(Model model) {
+        List<CarDTO> cars = carService.findAll();
+        model.addAttribute("cars", cars);
+        return "user-cars";
+    }
     @GetMapping("/cars")
     public String getAllCars(Model model) {
 
@@ -81,5 +87,19 @@ public class HomeController {
 
     }
 
-
+    @GetMapping("/user/cars/{id}")
+    public String viewUserCarDetail(@PathVariable Long id, Model model) {
+        CarDTO car = null;
+        for (CarDTO c : carService.findAll()) {
+            if (c.getId().equals(id)) {
+                car = c;
+                break;
+            }
+        }
+        if (car == null) {
+            return "redirect:/user/cars";
+        }
+        model.addAttribute("car", car);
+        return "user-car-detail";
+    }
 }

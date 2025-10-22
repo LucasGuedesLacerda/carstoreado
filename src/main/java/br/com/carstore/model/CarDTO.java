@@ -1,12 +1,15 @@
 package br.com.carstore.model;
 
-
+import java.math.BigDecimal;
 
 public class CarDTO {
 
     private Long id;
     private String name;
     private String color;
+    private String image;
+    private BigDecimal price;
+    private String description;
 
     public Long getId() {
         return id;
@@ -30,5 +33,29 @@ public class CarDTO {
 
     public void setColor(String color) {
         this.color = color;
+    }
+    
+    public String getImage() {
+        return image;
+    }
+
+    public void setImage(String image) {
+        this.image = image;
+    }
+
+    public BigDecimal getPrice() {
+        return price;
+    }
+
+    public void setPrice(BigDecimal price) {
+        this.price = price;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
     }
 }
